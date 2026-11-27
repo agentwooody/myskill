@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "project": "sample",
+  "cycle": "C2",
+  "unit": "U1",
+  "controller": "root",
+  "status": "active",
+  "risk": {
+    "level": "medium",
+    "basis": "Affected contracts and side effects assessed",
+    "signals": []
+  },
+  "inputs": {
+    "intent": {
+      "revision": "i1",
+      "cycle": "C2",
+      "status": "accepted",
+      "accepted_by": "root",
+      "record": "brief.md",
+      "based_on": {}
+    },
+    "solution": {
+      "revision": "s1",
+      "cycle": "C2",
+      "status": "accepted",
+      "accepted_by": "root",
+      "record": "solution.md",
+      "based_on": {
+        "intent": "i1"
+      }
+    }
+  },
+  "grants": [],
+  "human_decisions": [],
+  "delivery": {
+    "candidate": "app1_config1",
+    "author": "worker",
+    "frozen": true,
+    "based_on": {
+      "intent": "i1",
+      "solution": "s1"
+    },
+    "required_checks": [
+      "targeted"
+    ],
+    "review": {
+      "schema_version": 2,
+      "project": "sample",
+      "cycle": "C2",
+      "unit": "U1",
+      "candidate": "app1_config1",
+      "reviewer": "independent",
+      "context": "clean",
+      "based_on": {
+        "intent": "i1",
+        "solution": "s1"
+      },
+      "diff_record": "diff.patch",
+      "requirements_record": "brief.md",
+      "test_results_record": "checks.txt",
+      "findings": [],
+      "checks": [
+        {
+          "id": "targeted",
+          "result": "passed",
+          "record": "checks.txt"
+        }
+      ],
+      "scope": "complete",
+      "scope_record": "review.md#coverage",
+      "verdict": "approve"
+    }
+  },
+  "release": {
+    "candidate": "app1_config1",
+    "target": "staging-proxy",
+    "authorized_by": "root",
+    "authorization_record": "release-authority.md",
+    "requirements_record": "acceptance.md",
+    "required_journeys": [
+      {
+        "id": "claim",
+        "steps": [
+          "entry",
+          "redeem",
+          "order",
+          "lookup"
+        ]
+      }
+    ],
+    "required_checks": [
+      "wrong-origin-rejected",
+      "same-order"
+    ]
+  }
+}

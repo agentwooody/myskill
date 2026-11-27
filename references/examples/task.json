@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project": "sample",
+  "cycle": "C1",
+  "id": "T1",
+  "revision": "1",
+  "stage": 2,
+  "executor": "worker",
+  "authorized_by": "root",
+  "allowed_write_paths": [
+    "design/"
+  ],
+  "based_on": {
+    "1": "r1"
+  }
+}

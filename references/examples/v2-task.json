@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "project": "sample",
+  "cycle": "C2",
+  "unit": "U1",
+  "id": "T2",
+  "revision": "1",
+  "phase": 3,
+  "operation": "implement",
+  "executor": "worker",
+  "authorized_by": "root",
+  "allowed_write_paths": [
+    "src/"
+  ],
+  "based_on": {
+    "intent": "i1",
+    "solution": "s1"
+  },
+  "verification_plan": "checks.md"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "project": "sample",
+  "cycle": "C2",
+  "unit": "U1",
+  "id": "DEPLOY-1",
+  "revision": "1",
+  "phase": 4,
+  "operation": "deploy",
+  "executor": "worker",
+  "authorized_by": "root",
+  "allowed_write_paths": [
+    "artifacts/"
+  ],
+  "based_on": {
+    "intent": "i1",
+    "solution": "s1"
+  },
+  "candidate": "app1_config1",
+  "target": "staging-proxy"
+}

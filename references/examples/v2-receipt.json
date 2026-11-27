@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project": "sample",
+  "cycle": "C2",
+  "unit": "U1",
+  "candidate": "app1_config1",
+  "target": "staging-proxy",
+  "based_on": {
+    "intent": "i1",
+    "solution": "s1"
+  },
+  "via_target_entry": true,
+  "uses_real_request_shapes": true,
+  "journeys": [
+    {
+      "id": "claim",
+      "steps": [
+        "entry",
+        "redeem",
+        "order",
+        "lookup"
+      ],
+      "result": "passed",
+      "record": "public.json"
+    }
+  ],
+  "checks": [
+    {
+      "id": "wrong-origin-rejected",
+      "result": "passed",
+      "record": "public.json"
+    },
+    {
+      "id": "same-order",
+      "result": "passed",
+      "record": "public.json"
+    }
+  ]
+}

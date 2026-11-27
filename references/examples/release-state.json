@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "project": "sample",
+  "cycle": "C1",
+  "controller": "root",
+  "status": "active",
+  "stages": {
+    "1": {
+      "cycle": "C1",
+      "status": "accepted",
+      "revision": "r1",
+      "frozen": true,
+      "accepted_by": "previous-controller",
+      "acceptance_record": "reviews/S1.md",
+      "based_on": {}
+    },
+    "2": {
+      "cycle": "C1",
+      "status": "accepted",
+      "revision": "r2",
+      "frozen": true,
+      "accepted_by": "previous-controller",
+      "acceptance_record": "reviews/S2.md",
+      "based_on": {
+        "1": "r1"
+      }
+    },
+    "3": {
+      "cycle": "C1",
+      "status": "accepted",
+      "revision": "r3",
+      "frozen": true,
+      "accepted_by": "previous-controller",
+      "acceptance_record": "reviews/S3.md",
+      "based_on": {
+        "1": "r1",
+        "2": "r2"
+      }
+    },
+    "4": {
+      "cycle": "C1",
+      "status": "accepted",
+      "revision": "r4",
+      "frozen": true,
+      "accepted_by": "previous-controller",
+      "acceptance_record": "reviews/S4.md",
+      "based_on": {
+        "1": "r1",
+        "2": "r2",
+        "3": "r3"
+      }
+    }
+  },
+  "grant": {
+    "stage": 4,
+    "task": "T1",
+    "task_revision": "1",
+    "executor": "worker"
+  },
+  "release": {
+    "candidate": "app-a_config-b",
+    "stage4_revision": "r4",
+    "target": "staging-proxy",
+    "authorized_by": "root",
+    "authorization_record": "authority/release.md",
+    "requirements_record": "acceptance/critical-paths.md",
+    "required_journeys": [
+      {
+        "id": "claim-order",
+        "steps": [
+          "entry",
+          "redeem",
+          "choose",
+          "submit",
+          "lookup"
+        ]
+      }
+    ],
+    "required_checks": [
+      "wrong-origin-rejected",
+      "same-order"
+    ]
+  }
+}

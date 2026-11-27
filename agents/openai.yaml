@@ -1,0 +1,6 @@
+interface:
+  display_name: "受控软件交付"
+  short_description: "按风险组织需求、方案、实现与发布，独立审查并接续在途项目的软件交付"
+  default_prompt: "请使用 $controlled-software-delivery，核对现行项目协议、任务和授权，按风险选择流程深度并沿用有效成果。"
+policy:
+  allow_implicit_invocation: true

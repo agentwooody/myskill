@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "project": "sample",
+  "cycle": "C2",
+  "unit": "U1",
+  "controller": "root",
+  "status": "active",
+  "risk": {
+    "level": "medium",
+    "basis": "Affected contracts and side effects assessed",
+    "signals": []
+  },
+  "inputs": {
+    "intent": {
+      "revision": "i1",
+      "cycle": "C2",
+      "status": "accepted",
+      "accepted_by": "root",
+      "record": "brief.md",
+      "based_on": {}
+    },
+    "solution": {
+      "revision": "s1",
+      "cycle": "C2",
+      "status": "accepted",
+      "accepted_by": "root",
+      "record": "solution.md",
+      "based_on": {
+        "intent": "i1"
+      }
+    }
+  },
+  "grants": [
+    {
+      "unit": "U1",
+      "id": "T2",
+      "revision": "1",
+      "phase": 3,
+      "operation": "implement",
+      "executor": "worker",
+      "allowed_write_paths": [
+        "src/"
+      ],
+      "based_on": {
+        "intent": "i1",
+        "solution": "s1"
+      },
+      "verification_plan": "checks.md"
+    }
+  ],
+  "human_decisions": []
+}
